@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube Web App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <style>
+        body {
+            margin: 0;
+            background: #121212;
+            font-family: sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 400px;
+            padding: 16px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+        }
+
+        input {
+            outline: none;
+        }
+
+        button {
+            background: #ff0000;
+            color: white;
+            cursor: pointer;
+        }
+
+        .player {
+            margin-top: 15px;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .hint {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <h2>پخش ویدیو یوتیوب</h2>
+
+    <input id="url" type="text" placeholder="لینک یوتیوب را وارد کنید">
+
+    <button onclick="playVideo()">پخش ویدیو</button>
+
+    <div class="player">
+        <iframe id="player" allowfullscreen></iframe>
+    </div>
+
+    <div class="hint">
+        دانلود انجام نمی‌شود — پخش قانونی
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    function playVideo() {
+        const url = document.getElementById("url").value.trim();
+        const videoId = extractVideoId(url);
+
+        if (!videoId) {
+            alert("لینک یوتیوب معتبر نیست");
+            return;
+        }
+
+        document.getElementById("player").src =
+            `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1`;
+    }
+
+    function extractVideoId(url) {
+        // پشتیبانی از لینک‌های معمولی، کوتاه و Shorts
+        const patterns = [
+            /v=([^&#]+)/,             // لینک معمولی
+            /youtu\.be\/([^&#]+)/,    // لینک کوتاه
+            /shorts\/([^&#]+)/        // Shorts
+        ];
+
+        for (let p of patterns) {
+            const m = url.match(p);
+            if (m) return m[1];
+        }
+        return null;
+    }
+</script>
+
+</body>
+</html>
